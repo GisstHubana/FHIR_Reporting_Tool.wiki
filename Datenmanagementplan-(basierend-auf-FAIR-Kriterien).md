@@ -127,42 +127,20 @@ Eine Dokumentation der Quelldaten liegen im GitHub Repository der Medizininforma
 Folgende Dateien werden erstellt unter Beschreibung der benutzten Datenelemente und Formate und Metadaten:
 * Auflistung aller relevanten Datensätze 
   * [Blaze-Server](https://mii-agiop-3p.life.uni-leipzig.de/blaze)
-  * [[Tabelle Conditions]]
-  * [[Tabelle Medications]]
-  * [[Tabelle Encounters]]
-* Auflistung aller generierten Metadaten im Data Warehouse  
-  * [Dimensionstabelle rhcpat_df](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dimensionstabelle-rhcpat_df)
-  * [Dimensionstabelle rhccon_df](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dimensionstabelle-rhccon_df)
-  * [Dimensionstabelle rhcmed_df](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dimensionstabelle-rhcmed_df)
-  * [Dimensionstabelle rhcenc_df](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dimensionstabelle-rhcenc_df)
-* Für die Präzisierung der Diagnosen wird diese Ontologie verwendet:
-  * [SNOWMED CT](https://www.snomed.org/) 
+  * [ndjson-File](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten/blob/master/Test_Data/Vorhofflimmern/VHF-Testdaten_01-VHF00001-VHF01000.ndjson)
+  * [xls-Tabelle](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten/blob/master/Test_Data/Vorhofflimmern/VHF-Testdaten_01.xlsx)
 * Auflistung aller relevanten Methoden, Programme, log-files
   * [Google Colaboratory](https://colab.research.google.com/)
   * [Python](https://www.python.org/downloads/)
   * [GitHub](https://github.com/)
   * [SQLite3 online](https://sqliteonline.com/)
-  * [FAIRDOM](http://fair-dom.org/about)
-  * [mermaid](https://mermaid.js.org/intro/) 
-  * [simpelshow](https://simpleshow.com/de/)
-  * [Canva](https://www.canva.com/de_de/)
-  * [Camtasia](https://www.techsmith.de/camtasia.html)
+  * [Flask](https://flask.palletsprojects.com/en/3.0.x/)
 
 #### Versionierung des Codes
-##### [Rohdatenbank](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_Rohdatenbank.ipynb) und [ETL-Prozess](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_ETL.ipynb)
 |Werkzeug|Version|
 |:-|:-|
-|Python|3.8.10 Serial No. 0|
-|Pandas|1.3.5|
-|csv.|1.0|
-
-##### [EDA-Prozess](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_EDA.ipynb) und [Prediction-Prozess](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_EDA.ipynb)
-|Werkzeug|Version|
-|:-|:-|
-|Python|3.8.10 Serial No. 0|
-|Pandas|1.3.5|
-|csv.|1.0|
-|seaborn|0.11.2|
+|Pandas|1.5.3|
+|Requests|2.31.0|
 
 * Auflistung der Ergebnisdateien
 
@@ -171,16 +149,9 @@ Folgende Dateien werden erstellt unter Beschreibung der benutzten Datenelemente 
 
 #### **Publikation, Verfügbarmachung der Daten**
 
-* Alle Daten werden verfügbar gemacht. Aber es wird verschiedene Zugriffslevel geben. Anonymisierte Daten sind offen verfügbar. Sensitive Daten sind nicht öffentlich zugänglich aufgrund des Datenschutzgesetzes. Zugang kann beantragt werden über Dr. med. Sabine Sayegh-Jodehl, Tatjana Groß, Jan Eric Schoberer.
-
-Die Verfügbarmachung und Bereitstellung des [Codes](https://github.com/Fuenfgeld/DMA2023TeamD/tree/main/Code) und des [Data Warehouse](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ReHealthCo-Data-Warehouse) erfolgt über dieses Repositorium:
-
-* [Fuenfgeld/DMA2023TeamD](https://github.com/Fuenfgeld/DMA2023TeamD)
+* Alle neu generierten Daten werden in diesem [Repositorium](https://github.com/GisstHubana/FHIR_Reporting_Tool/tree/main) zur Verfügunggestellt.
 
 * Lizenz des Codes: Apache 2.0 Lizenz 
   * [Link zur Lizens](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/LICENSE.md)
-
-* Lizenz der Daten: MIT Lizenz
-  * [Link zur Lizenz](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/LICENSE%20DATA)
 
 * Urheberrechte: Tatjana Groß; 2023
