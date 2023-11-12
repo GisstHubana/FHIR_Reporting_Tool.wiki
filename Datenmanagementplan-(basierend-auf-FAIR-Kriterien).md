@@ -31,7 +31,7 @@ Das Projekt Erstellung eines FHIR_Reporting_Tool basierend auf Testdaten des Ker
 ### Projektbeteiligte
 |Bereich|Name|
 | :- | :- | 
-|Projektbetreuer|M. Sc. Timo Fuchs|
+|Projektbetreuer|Timo Fuchs, M. Sc.|
 |Studienleitung (Principal Investigator), falls bekannt ORCID| Tatjana Groß|
 |Zuständige Ethikkommission|n.a.|
 |Relevante Policies|n.a.|
