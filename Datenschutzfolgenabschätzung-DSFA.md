@@ -4,7 +4,7 @@
 
 Durch Datenexport und Transformation werden die Testdaten fiktiver Patienten für die geplanten Analysen zusammengestellt. 
 
-Im Sinne des Art. 35 Abs. 3 DS-GVO ist eine Datenschutzfolgenabschätzung notwendig, da es bei Patientendaten um Daten mit hohem Schutzbedarf handelt.
+Im Sinne des Art. 35 Abs. 3 DS-GVO wäre bei der Arbeit mit Echtdaten eine Datenschutzfolgenabschätzung notwendig, da es bei Patientendaten um Daten mit hohem Schutzbedarf handelt. Im Rahmen dieses Projektes wurden aber nur öffentlich zugängliche Testdaten verwendet.
 
 ## Zu verarbeitende Daten:
 ### Verarbeitung von personenbezogener Daten
