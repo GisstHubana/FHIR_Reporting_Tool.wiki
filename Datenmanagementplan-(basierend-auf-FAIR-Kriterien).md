@@ -69,7 +69,7 @@ Die Quelldatendokumentation, der Link zum Datenbankschema und der Code der Quell
 
 * [Dokumentation der Quelldaten](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten/tree/master/Test_Data)
 * [Datenbankschema](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten/tree/master)
-* [Link zu Code der Quelldaten in Rohdatenbank einließt](https://github.com/GisstHubana/FHIR_Reporting_Tool/blob/main/Code/fhir_reporting_tool.ipynb)
+* [Link zu Codem der mit den Quelldaten hantiert](https://github.com/GisstHubana/FHIR_Reporting_Tool/blob/main/Code/fhir_reporting_tool.ipynb)
 
 Die Quelldaten werden Anhand des ETL-Prozesses verarbeitet (ETL -> Extract, Transform, Load). Dabei werden zunächst ein Überblick über die Daten gewonnen, in dem entsprechende Pandas-Dataframes erstellt werden.
 
@@ -152,6 +152,6 @@ Folgende Dateien werden erstellt unter Beschreibung der benutzten Datenelemente 
 * Alle neu generierten Daten werden in diesem [Repositorium](https://github.com/GisstHubana/FHIR_Reporting_Tool/tree/main) zur Verfügunggestellt.
 
 * Lizenz des Codes: Apache 2.0 Lizenz 
-  * [Link zur Lizens](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/LICENSE.md)
+  * [Link zur Lizenz](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/LICENSE.md)
 
 * Urheberrechte: Tatjana Groß; 2023
