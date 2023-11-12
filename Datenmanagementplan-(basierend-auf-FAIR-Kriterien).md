@@ -10,7 +10,7 @@
 
  - **3.2** [Datenspeicherung und Datenzugriff](#32-datenspeicherung-und-datenzugriff)
 
- - **3.3** [Datendokumentation und Metadaten erstellen](#33-datendokumentation-und-metadaten-erstellen)
+ - **3.3** [Datendokumentation](#33-datendokumentation)
 
  - **3.4** [Data Sharing](#34-data-sharing)
 
@@ -31,8 +31,8 @@ Das Projekt Erstellung eines FHIR_Reporting_Tool basierend auf Testdaten des Ker
 ### Projektbeteiligte
 |Bereich|Name|
 | :- | :- | 
-|Projektleiter|Dr. rer. nat. Maximilian Fünfgeld|
-|Studienleitung (Principal Investigator), falls bekannt ORCID| DMA2023 Team D|
+|Projektbetreuer|M. Sc. Timo Fuchs|
+|Studienleitung (Principal Investigator), falls bekannt ORCID| Tatjana Groß|
 |Zuständige Ethikkommission|n.a.|
 |Relevante Policies|n.a.|
 |Zu beachtende Vorgaben von Dritten|n.a.|
@@ -41,7 +41,7 @@ Das Projekt Erstellung eines FHIR_Reporting_Tool basierend auf Testdaten des Ker
 | :- | :- |
 |Programmförderung|Eigenfinanzierung|
 |Geplante Kosten (falls Kosten nicht durch Dritte getragen werden, z.B. für Datenmanagement (FAIRe Daten), Archivierung)|keine|
-|Datum der Erstellung/Änderung DMP, Version|<03-03-2023, Version 2>|dritte Revision 06.03.2023|
+|Datum der Erstellung/Änderung DMP, Version|<11-12-2023, Version 1>|erste Revision 12.11.2023|
 
 
 ## **2. Verantwortlichkeiten (Kontaktdaten)**
@@ -49,102 +49,48 @@ Das Projekt Erstellung eines FHIR_Reporting_Tool basierend auf Testdaten des Ker
 
 |Funktion|Name / Kontaktdaten|Kommentar|
 | :- | :- | :- |
-|Projektmanagement|Dr. med. Sabine Sayegh-Jodehl|Ärztin, Studentin im Online-Master-Studiengang „Biomedizinische Informatik und Data Science“<br>sabine.sayegh-jodehl@master-bids.de
+|Projektmanagement|Tatjana Groß|Ärztin, Studentin im Online-Master-Studiengang „Biomedizinische Informatik und Data Science“<br>tatjana.gross@master-bids.de|
 |main responsible Code Engineer |Tatjana Groß|Ärztin, Studentin im Online-Master-Studiengang „Biomedizinische Informatik und Data Science“<br>tatjana.gross@master-bids.de|
-|main responsible Datamanager |Jan Eric Schoberer| Forscher, Student im Online-Master-Studiengang „Biomedizinische Informatik und Data Science“<br>jan.eric.schoberer@master-bids.de|
+|main responsible Datamanager |Tatjana Groß|Ärztin, Studentin im Online-Master-Studiengang „Biomedizinische Informatik und Data Science“<br>tatjana.gross@master-bids.de|
 
 ## **3. Datenmanagement**
 
-### Übersicht des Datenflusses 
-
-Das folgende Schema stellt dar, wie die Daten bearbeitet und dokumentiert wurden. Auf die einzelnen Schritte die im Schema dargestellt werden wird im Anschluss weiter eingegangen.
-
-![](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Diagramme/Datenfluss_V3_300.png)
-
 ### **3.1 Datenerhebung (Daten generieren und bearbeiten)**
 
-Den Ursprung der Daten, anhand welcher die Fragestellung analysiert werden soll, bilden synthetische Patientendaten. Diese werden vom Synthea<sup>TM</sup> bezogen. In Synthea<sup>TM</sup> werden synthetische Patientendaten generiert. welche die vollständige Anamnese der Patienten darstellen soll. Eine genaue Beschreibung der Stammdaten kann im Wiki von [Synthea<sup>TM</sup>](https://github.com/synthetichealth/synthea/wiki) eingesehen werden.
+Die Rohdaten wurden über [öffentliche Testserver des Kerndatensates der Medizininformatik Initiative](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten) sowie als [Testdaten](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten/tree/master/Test_Data) bezogen werden.
 
-Im Anschluss wird mit den Daten wie mit realen Patientendaten umgegangen. Aufgrund dessen ist eine Datenschutzfolgeabschätzung (DSFA) nach der [Datenschutz-Grundverordnung (DSGVO)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016L0680) nötig. Die DSFO ist hier zu finden: <br>
+Auch wenn es sich um generierte, fiktive Patientendaten handelt, so werden diese Daten wie realen Patientendaten gehandhabt. Aufgrund dessen ist eine Datenschutzfolgeabschätzung (DSFA) nach der [Datenschutz-Grundverordnung (DSGVO)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016L0680) nötig. Die DSFO ist hier zu finden: <br>
 
-* [Datenschutzfolgenabschätzung](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Datenschutzfolgenabsch%C3%A4tzung-DSFA)  
+* [Datenschutzfolgenabschätzung](https://github.com/GisstHubana/FHIR_Reporting_Tool/wiki/Datenschutzfolgenabsch%C3%A4tzung-DSFA)  
 
-Die Datenanalyse im ReHealthCo-Projekt beruht auf einem Archiv aus Patientendaten aus verschiedenen Krankenhäusern. Um die [Hypothese](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Fragestellung-und-Hypothesen) des Projekts zu belegen werden geeignete Daten aus diesem Archiv extrahiert. Um die Zahl der Patienten einzuschränken wird dabei nur auf Patienten eingegangen die mit den Krankheiten Asthma, Covid19 oder dem metabolischen Syndrom (Metabolic_Syndrom_Disease) assoziiert werden. Die Quelldaten bestehen aus den Relationen 'patients', 'conditions', 'medication' und 'encounters'. 
+Die Datenanalyse des FHIR-Reporting-Tool-Projekts beruht auf generierten Testdaten des Kerndatensatzes der Medizin-Informatik-Initiative.
 
-Die Quelldatendokumentation, anhand welcher das ReHealthCo-Projekt bearbeitet wird und der Link zum Code der die Quelldaten in die Rohdatenbank einließt, sind hier zu finden: <br>
+Die Quelldatendokumentation, der Link zum Datenbankschema und der Code der Quelldaten, sind hier zu finden: <br>
 
-* [Dokumentation der Quelldaten](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dokumentation-der-Quelldaten)
-* [Datenbankschema](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dokumentation-der-Quelldaten#datenbankschema)
-* [Link zu Code der Quelldaten in Rohdatenbank einließt](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_Rohdatenbank.ipynb)
+* [Dokumentation der Quelldaten](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten/tree/master/Test_Data)
+* [Datenbankschema](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten/tree/master)
+* [Link zu Code der Quelldaten in Rohdatenbank einließt](https://github.com/GisstHubana/FHIR_Reporting_Tool/blob/main/Code/fhir_reporting_tool.ipynb)
 
-Die Quelldaten werden Anhand des ETL-Prozesses verarbeitet (ETL -> Extract, Transform, Load). Dabei werden zuerst die Daten der drei Krankheitsbilder zusammengeführt. Daraufhin wird eine Selektion der Attribute in den vier Relationen durchgeführt, damit die Relationen spezifisch auf die Hypothese zugeschnitten werden. Außerdem findet im selben Schritt die Anonymisierung statt, um Personenbezogene Daten die nicht für die Fragestellung benötigt werden zu entfernen. Zuletzt wird im ETL-Prozess die Pseudonymisierung und die Transformation der Daten durchgeführt.
-
-Die Dokumentation des ETL-Prozesses ist hier zu finden:
-
-* [ETL-Prozess](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ETL-Prozess) 
-  * [Pseudonymisierung](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ETL-Prozess#pseudonymisierung)
-  * [Schlüsseltabelle](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ETL-Prozess#schl%C3%BCsseltabelle)
-  * [Transitive Abhängigkeiten](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ETL-Prozess#transitive-abh%C3%A4ngigkeiten)
-  * [Transformationen](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ETL-Prozess#transformation) 
-* [Link Code ETL](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_ETL.ipynb)
-
-Die finale Auswahl der Daten aus dem ETL-Prozess wird im Data Warehouse dargestellt. Die einzelnen Datensätze werden als Dimensionstabelle dargestellt und für eine vereinfachte Analyse in der Faktentabelle zusammengeführt. <br>
-
-Die Struktur des Data Warehouses ist hier zu finden: <br>
-
-* [ReHealthCo Data Warehouse](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ReHealthCo-Data-Warehouse)
-  * [Stern-Schema](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ReHealthCo-Data-Warehouse#stern-schema)
-  * [Faktentabelle](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ReHealthCo-Data-Warehouse#faktentabelle)
-  * [Dimensionstabellen](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ReHealthCo-Data-Warehouse#dimensionstabellen)
-
-Die Dokumentation der Datenbestände im Data Warehouse, aufgrund welcher die Sekundäranalyse stattfindet, ist hier zu finden: <br>
- 
-* [Dimensionstabellen](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ReHealthCo-Data-Warehouse#dimensionstabellen)
-
-Der Code der die Dimensionstabellen zu einer Faktentabelle zusammenführt, ist hier zu finden: <br>
-
-* [Code Data Warehouse](https://colab.research.google.com/github/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_ETL.ipynb#scrollTo=z3FN0qX3jmul) 
-
-Nachdem die benötigten Daten im ETL-Prozess in einer Faktentabelle zusammengefasst wurden, werden sie anhand des EDA-Prozess und Prediction-Prozess analysiert, Ausreiser wurden aus der Datenbank entfernt. Die Ergebnisse der Analyse werden in diesem Wiki unter 'Analysen und Ergebnisse' zusammengefasst.
-
-* [Code EDA-Prozess](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_EDA.ipynb) 
-  * [Code Ausreisser entfernen](https://colab.research.google.com/github/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_EDA.ipynb#scrollTo=1He59vjvusC7)
-* [Code Prediction-Prozess](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/Code/ReHealthCo_EDA.ipynb)
-* [Wiki Analysen und Ergebnisse](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Analysen-und-Ergebnisse)
+Die Quelldaten werden Anhand des ETL-Prozesses verarbeitet (ETL -> Extract, Transform, Load). Dabei werden zunächst ein Überblick über die Daten gewonnen, in dem entsprechende Pandas-Dataframes erstellt werden.
 
 Zum Abschluss wird die Archivierung dokumentiert, um der Umgang mit den Daten für Dritte  des Projektes ReHealthCo festgehalten (Reusability). Dazu wird beschrieben von wo Zugriff auf das Projekt ermöglicht wird. Daneben wird bestätigt, dass die Forschungsdaten den FAIR Kriterien entsprechen.
 
-* [Link zur Archierung (WIKI)](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Archivierung)
-* [Link zu FAIR](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Archivierung#forschungsdaten-entsprechen-fair)
+* [Link zur Archierung (WIKI)](https://github.com/GisstHubana/FHIR_Reporting_Tool/wiki/Archivierung)
+* [Link zu FAIR](https://github.com/GisstHubana/FHIR_Reporting_Tool/wiki/Archivierung#forschungsdaten-entsprechen-fair)
 
 ### **3.2 Datenspeicherung und Datenzugriff**
 
 #### **Zugriff**
 
-In diesem Projekt kann zwischen nur internen zugänglichen Daten und externen Daten unterschieden werden. Bei dein Daten, die der Öffentlichkeit nicht zugänglich sind, handelt es sich um Patientendaten, deren Veröffentlichung durch die DSGVO geschützt ist. Zugriff auf die internen Daten haben lediglich der Projektleiter und die [Verantwortlichen](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Datenmanagementplan-%28basierend-auf-FAIR-Kriterien%29#2-verantwortlichkeiten-kontaktdaten) für das Projekt.
-
-Bei folgenden Dateien handelt es sich um nur intern zugängliche Daten:
-
-* [Quelldaten, Link zu Metadaten](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dokumentation-der-Quelldaten)
-* [Dimensionstabellen, Link zu Metadaten](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ReHealthCo-Data-Warehouse#dimensionstabellen)
-
-Folgende Daten sind öffentlich zugänglich:
-
-* [Master-Code](https://github.com/Fuenfgeld/DMA2023TeamD/tree/main/Code)
-* [Faktentabelle anonym_rhcpat.csv](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/csv_data/anonym_rhcpat.csv)
-* [Link zu Metadatenschema der Faktentabelle](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Faktentabelle-anonym_rhcpat.csv)
+In diesem Projekt sind sämtliche Daten öffentlich als Testdaten zugänglich.
 
 #### **Speicherung**
 
-Die Quelldaten (.csv files) und die Dimensionstabellen werden in einem internen Google-Drive gespeichert. Der Zugriff auf den Master-Code und die Faktentabelle wird über dieses GitHub Repositorium ermöglicht. 
+Neugenerierte Daten, wie beispielsweise eine Datenbank, werden bei der Ausführung des Codes in der virtuellen Umgebeung erzeugt und sind somit für jeden zugänglich. Ist das Speicher einer Kopie der in der virtuellen Umgebung generierte Datei gewünscht, so sollte diese bei Ausführung des Codes erstellt werden.
 
 Ablage des Master-Codes in GitHub: 
 
-* [Code](https://github.com/Fuenfgeld/DMA2023TeamD) 
-
-Ablage der Faktentabelle in GitHub:
-
-* [Faktentabelle](https://github.com/Fuenfgeld/DMA2023TeamD/blob/main/csv_data/anonym_rhcpat.csv)
+* [Code](https://github.com/GisstHubana/FHIR_Reporting_Tool/tree/main/Code) 
 
 
 #### **Datenorganisation inklusive Versionierung**
@@ -155,48 +101,36 @@ Ablage der Faktentabelle in GitHub:
 
 |Daten |Format |Aufbewahrt in |Verfügbargemacht für |
 |:-|:-|:-|:-|
-|Quelldaten |.csv |Google-Drive |Zugang nur intern |
-|RHC-Datenbank |.csv; .db |Google-Drive |Zugang nur intern |
-|Code |.ipynb; .txt |Google-Drive, [GitHub-Repositorium](https://github.com/Fuenfgeld/DMA2023TeamD/tree/main/Code) |GitHub-Repositorium |
-|Grafiken | .png; .svg; .txt; .md |Google-Drive, [GitHub-Repositorium](https://github.com/Fuenfgeld/DMA2023TeamD/tree/main/Diagramme) |GitHub-Repositorium |
+|Quelldaten |.json/.ndjson/.xlsx |[GitHub-Repositorium der Medizininformatik-Inititative](https://github.com/medizininformatik-initiative/kerndatensatz-testdaten/tree/master) |GitHub-Repositorium |
+|Code | .ipynb; .html |[GitHub-Repositorium](https://github.com/GisstHubana/FHIR_Reporting_Tool/tree/main) |GitHub-Repositorium |
+|Grafiken | .png; .md |[GitHub-Repositorium](https://github.com/GisstHubana/FHIR_Reporting_Tool/tree/main/Diagramme) |GitHub-Repositorium |
 
 
 #### **Datenerhaltung (inkl. Speicherung und Backup)**
 
-Die Quelldaten liegen vorerst gespeichert im .csv Format auf dem Google-Drive vor.
-
-* aus Rohdaten Generierung von Stammdaten durch Auswahl von geeigneten Attributen
-
-* Speicherung und Backup Google Drive durch Google, GitHub durch Projektbeteiligte
+Die Quelldaten liegen auf der GitHub-Repositorium-Seite der Medizin-Informatik-Initiative vor.
 
 
 #### **Langzeitarchivierung**
 
 * Wie in den Regeln zur guten wissenschaftlichen Praxis der DFG vorgesehen, werden die Forschungsdaten für mind. 10 Jahre archiviert. Die Langzeitarchivierung erfolgt über dieses GitHub Repositorium. Zusätzlich werden die Projektergebnisse und alle relevanten Forschungsdaten für 10 Jahre im Google Drive abgelegt.
-Die zu erwartende Gesamtgröße beträgt maximal 10 GB.
-
-* Zusätzlich wird der Code so wie alle Datenbanken im internen Google Drive abgelegt.
-
-Die noch noch nicht anonymisierten Quelldaten werden dauerhaft im Google-Drive gespeichert. Auf diesen haben nur die [Verantwortlichen](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Datenmanagementplan-%28basierend-auf-FAIR-Kriterien%29/_edit#2-verantwortlichkeiten-kontaktdaten) zugriff. 
-
-* Öffentliche Daten: Patienten sind anonym - Pseudonym verwendet
+Die zu erwartende Gesamtgröße beträgt maximal 1 GB.
 
 #### **Zugriffssicherheit**
 
-Die Quelldaten sowie die Dimensionstabellen sind nur für die [Verantwortlichen](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Datenmanagementplan-%28basierend-auf-FAIR-Kriterien%29/_edit#2-verantwortlichkeiten-kontaktdaten) einsehbar und liegen in einem Google Drive. Der Drive ist nur für die [Verantwortlichen](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Datenmanagementplan-%28basierend-auf-FAIR-Kriterien%29/_edit#2-verantwortlichkeiten-kontaktdaten) über den persönlichen Google Account der mit einem individuellen Passwort geschützt ist zugänglich. Nach der [Pseudonymisierung](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/ETL-Prozess#pseudonymisierung) sind die Patientendaten in Form der Faktentabelle öffentlich zugänglich.
+Die Quelldaten sind als Testdaten des Kerndatensatze öffentlich einsehbar.
 
-### **3.3 Datendokumentation und Metadaten erstellen**
+### **3.3 Datendokumentation**
 
-Eine Dokumentation der Forschungsdaten und damit verbundenen Metadaten für die (Roh-) Datensätze, die Transformationen sowie der Ergebnisse wird angefertigt und gespeichert in dem GitHub Repository diesen Projekts.
-* Eine zusätzliche Dokumentation der Forschungsdaten erfolgt über Schlagwörter nach fachspezifischen Thesauri xy
+Eine Dokumentation der Quelldaten liegen im GitHub Repository der Medizininformatikinitiative vor.
 
 Folgende Dateien werden erstellt unter Beschreibung der benutzten Datenelemente und Formate und Metadaten:
-* Auflistung aller generierten relevanten (Roh-) Datensätze 
-  * [Tabelle Patients](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Tabelle-Patients)
+* Auflistung aller relevanten Datensätze 
+  * [Blaze-Server](https://mii-agiop-3p.life.uni-leipzig.de/blaze)
   * [[Tabelle Conditions]]
   * [[Tabelle Medications]]
   * [[Tabelle Encounters]]
-* Auflistung aller generierten Metadaten im Data Warehouse 
+* Auflistung aller generierten Metadaten im Data Warehouse  
   * [Dimensionstabelle rhcpat_df](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dimensionstabelle-rhcpat_df)
   * [Dimensionstabelle rhccon_df](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dimensionstabelle-rhccon_df)
   * [Dimensionstabelle rhcmed_df](https://github.com/Fuenfgeld/DMA2023TeamD/wiki/Dimensionstabelle-rhcmed_df)
